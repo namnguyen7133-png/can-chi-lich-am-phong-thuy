@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bàn Cờ Vây Ẩn Dụ Xã Hội & Can Chi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+                    colors: { wood: { 100: '#f7eddc', 200: '#e8d3b3', 300: '#d7b382', 400: '#c59355', 500: '#af7835', 600: '#8e5e27', 700: '#6c441b', 800: '#4c2e10', 900: '#2f1a08' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; }
+        .board-texture { background-color: #d7b382; background-image: radial-gradient(circle at 50% 50%, rgba(247, 237, 220, 0.4) 0%, rgba(197, 147, 85, 0.2) 100%), linear-gradient(to right, rgba(142, 94, 39, 0.05) 1px, transparent 1px); box-shadow: inset 0 0 30px rgba(76, 46, 16, 0.4), 0 20px 40px rgba(0, 0, 0, 0.6); }
+        .white-stone { background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e2e8f0 60%, #94a3b8 100%); box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.45), inset -1px -1px 2px rgba(0,0,0,0.2); }
+        .black-stone { background: radial-gradient(circle at 35% 35%, #475569 0%, #1e293b 50%, #0f172a 100%); box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.6), inset 1px 1px 1px rgba(255,255,255,0.2); }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        .active-tab { border-bottom: 2px solid #38bdf8; color: #38bdf8; }
+        .custom-scroll::-webkit-scrollbar { width: 8px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 4px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-amber-500 selection:text-slate-900">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-amber-600 to-amber-300 flex items-center justify-center text-slate-950 font-bold shadow-lg shadow-amber-500/20">
+                    <i data-lucide="yin-yang" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+                        <span>Cờ Vây Ẩn Dụ</span>
+                        <span class="text-xs px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-normal">Đa Chủ Đề</span>
+                    </h1>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2 bg-slate-800/80 p-1 rounded-xl border border-slate-700/60">
+                <button id="btnViewBoard" onclick="switchView('board')" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-slate-950 shadow">
+                    <i data-lucide="grid-3x3" class="w-4 h-4"></i>
+                    <span>Triết Lý Xã Hội</span>
+                </button>
+                <button id="btnViewCanChi" onclick="switchView('canchi')" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">
+                    <i data-lucide="compass" class="w-4 h-4"></i>
+                    <span>Bàn Cờ Can Chi</span>
+                </button>
+                <label class="cursor-pointer ml-2 flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+                    <i data-lucide="file-up" class="w-4 h-4"></i>
+                    <span>Nạp JSON</span>
+                    <input type="file" id="jsonInput" accept=".json" class="hidden" onchange="handleImportJSON(event)">
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col gap-6">
+
+        <!-- VIEW 1: TRIẾT LÝ XÃ HỘI (MẶC ĐỊNH) -->
+        <div id="viewBoard" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Bàn cờ 19x19 (bên trái) -->
+            <div class="lg:col-span-7 flex flex-col items-center">
+                <div class="w-full max-w-[620px] aspect-square rounded-2xl p-3 sm:p-5 board-texture border-4 border-wood-800 shadow-2xl relative flex flex-col">
+                    <div class="flex w-full text-[10px] sm:text-xs font-bold text-wood-900 justify-between px-6 pb-1">
+                        <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><span>T</span>
+                    </div>
+                    <div class="flex-1 flex">
+                        <div class="flex flex-col text-[10px] sm:text-xs font-bold text-wood-900 justify-between py-2 pr-1">
+                            <span>19</span><span>18</span><span>17</span><span>16</span><span>15</span><span>14</span><span>13</span><span>12</span><span>11</span><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+                        </div>
+                        <div id="goBoardXaHoi" class="flex-1 grid grid-cols-19 grid-rows-19 relative bg-transparent border border-wood-900/60 cursor-pointer"></div>
+                        <div class="flex flex-col text-[10px] sm:text-xs font-bold text-wood-900 justify-between py-2 pl-1">
+                            <span>19</span><span>18</span><span>17</span><span>16</span><span>15</span><span>14</span><span>13</span><span>12</span><span>11</span><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+                        </div>
+                    </div>
+                    <div class="flex w-full text-[10px] sm:text-xs font-bold text-wood-900 justify-between px-6 pt-1">
+                        <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><span>T</span>
+                    </div>
+                </div>
+                <p class="mt-3 text-xs text-slate-400 flex items-center gap-2">
+                    <i data-lucide="hand-pointer" class="w-4 h-4 text-amber-400"></i>
+                    <span>Click vào quân cờ để xem triết lý Xã hội & Dữ liệu Can Chi (nếu có)</span>
+                </p>
+            </div>
+
+            <!-- Panel Chi Tiết Triết Lý -->
+            <div class="lg:col-span-5 flex flex-col gap-4">
+                <div id="detailCardXaHoi" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl min-h-[500px] flex flex-col justify-between relative overflow-hidden">
+                    <div class="text-slate-500 italic text-center py-20">
+                        <i data-lucide="mouse-pointer-click" class="w-10 h-10 mb-3 mx-auto opacity-50"></i>
+                        Nhấp vào một quân cờ để xem chi tiết.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: BÀN CỜ CAN CHI (ẨN MẶC ĐỊNH) -->
+        <div id="viewCanChi" class="hidden flex-col gap-4">
+            <div class="grid grid-cols-1 xl:grid-cols-[1fr_400px] gap-6 items-start">
+                <div class="flex flex-col items-center w-full">
+                    <div class="w-full max-w-[700px] aspect-square rounded-2xl p-3 board-texture border-4 border-wood-800 shadow-2xl relative flex flex-col">
+                        <div class="flex w-full text-[10px] font-bold text-wood-900 justify-between px-6 pb-1">
+                            <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><span>T</span>
+                        </div>
+                        <div class="flex-1 flex">
+                            <div class="flex flex-col text-[10px] font-bold text-wood-900 justify-between py-2 pr-1">
+                                <span>19</span><span>18</span><span>17</span><span>16</span><span>15</span><span>14</span><span>13</span><span>12</span><span>11</span><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+                            </div>
+                            <div id="goBoardCanChi" class="flex-1 grid grid-cols-19 grid-rows-19 relative bg-transparent border border-wood-900/60 cursor-pointer"></div>
+                            <div class="flex flex-col text-[10px] font-bold text-wood-900 justify-between py-2 pl-1">
+                                <span>19</span><span>18</span><span>17</span><span>16</span><span>15</span><span>14</span><span>13</span><span>12</span><span>11</span><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+                            </div>
+                        </div>
+                        <div class="flex w-full text-[10px] font-bold text-wood-900 justify-between px-6 pt-1">
+                            <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><span>T</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="detailCardCanChi" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl min-h-[500px] flex flex-col custom-scroll overflow-y-auto">
+                    <div class="text-slate-500 italic text-center py-20">
+                        <i data-lucide="compass" class="w-10 h-10 mb-3 mx-auto opacity-50"></i>
+                        Vui lòng nạp file JSON và click vào điểm Can Chi.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ==========================================
+        // 1. DỮ LIỆU TRIẾT LÝ XÃ HỘI (TỪ BẢN GỐC)
+        // ==========================================
+        const COLUMN_LABELS = ['A','B','C','D','E','F','G','H','J','K','L','M','N','O','P','Q','R','S','T'];
+        const HOA_GIAP = ["Giáp Tý","Ất Sửu","Bính Dần","Đinh Mão","Mậu Thìn","Kỷ Tỵ","Canh Ngọ","Tân Mùi","Nhâm Thân","Quý Dậu","Giáp Tuất","Ất Hợi","Bính Tý","Đinh Sửu","Mậu Dần","Kỷ Mão","Canh Thìn","Tân Tỵ","Nhâm Ngọ","Quý Mùi","Giáp Thân","Ất Dậu","Bính Tuất","Đinh Hợi","Mậu Tý","Kỷ Sửu","Canh Dần","Tân Mão","Nhâm Thìn","Quý Tỵ","Giáp Ngọ","Ất Mùi","Bính Thân","Đinh Dậu","Mậu Tuất","Kỷ Hợi","Canh Tý","Tân Sửu","Nhâm Dần","Quý Mão","Giáp Thìn","Ất Tỵ","Bính Ngọ","Đinh Mùi","Mậu Thân","Kỷ Dậu","Canh Tuất","Tân Hợi","Nhâm Tý","Quý Sửu","Giáp Dần","Ất Mão","Bính Thìn","Đinh Tỵ","Mậu Ngọ","Kỷ Mùi","Canh Thân","Tân Dậu","Nhâm Tuất","Quý Hợi"];
+
+        let boardDataXaHoi = [];
+        function generateXaHoiData() {
+            const categories = [
+                { cat: "Cha mẹ", macro: "Chính phủ & Nhà nước", pos: "Chăm lo hạ tầng, bảo an, giáo dục, y tế.", neg: "Độc tài, quan liêu, tham nhũng, lãng phí." },
+                { cat: "Anh em", macro: "Công ty & Đối tác", pos: "Tương trợ nguồn lực, hợp tác đầu tư, chia sẻ rủi ro.", neg: "Thao túng thị trường, trốn thuế, độc quyền." },
+                { cat: "Con cháu", macro: "Kiều hối & Trí thức", pos: "Gửi kiều hối, mang tri thức về xây dựng quê hương.", neg: "Chảy máu chất xám, tẩu tán tài sản." },
+                { cat: "Hàng xóm", macro: "Nhà đầu tư & Cộng đồng", pos: "Tương trợ, đầu tư xanh, góp vốn cộng đồng.", neg: "Ghen ăn tức ở, lấn chiếm, tung tin đồn." }
+            ];
+            
+            let idCounter = 1;
+            for (let c = 0; c < categories.length; c++) {
+                for (let v = 1; v <= 45; v++) {
+                    if(idCounter > 180) break;
+                    const colIdx = (idCounter - 1) % 19;
+                    const rowIdx = Math.floor((idCounter - 1) / 19);
+                    let x = colIdx + 1;
+                    let y = 19 - rowIdx;
+                    if (x === 10 && y === 10) { y = 9; }
+
+                    boardDataXaHoi.push({
+                        id: idCounter, coord: `${COLUMN_LABELS[x-1]}${y}`, gridX: x, gridY: 19-y+1,
+                        category: categories[c].cat, macroCategory: categories[c].macro,
+                        familyConcept: `Mối quan hệ ${categories[c].cat} (Mẫu ${v})`,
+                        macroPositive: categories[c].pos, posDesc: "Tác động tích cực đến sự phát triển bền vững.",
+                        negConcept: categories[c].neg, negDesc: "Tác động tiêu cực, gây xói mòn niềm tin.",
+                        impactScore: 80 + (v % 20)
+                    });
+                    idCounter++;
+                }
+            }
+            boardDataXaHoi.push({
+                id: 181, coord: "K10", gridX: 10, gridY: 10, category: "Thiên Nguyên", macroCategory: "Tâm Bàn Cờ",
+                familyConcept: "Bản thể trung tâm", macroPositive: "Cân bằng Âm Dương", posDesc: "Vị trí khởi nguồn mọi quyết định.",
+                negConcept: "Mất phương hướng", negDesc: "Khi tâm suy thoái, vạn vật đổ vỡ.", impactScore: 100, isSpecial: true
+            });
+        }
+
+        // ==========================================
+        // 2. XỬ LÝ NẠP JSON & BÀN CỜ CAN CHI
+        // ==========================================
+        let allRecords = []; // Chứa toàn bộ data.json đã làm phẳng
+
+        function handleImportJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const rawData = JSON.parse(e.target.result);
+                    allRecords = [];
+                    
+                    function flatten(obj) {
+                        if (!obj || typeof obj !== 'object') return;
+                        if (Array.isArray(obj)) { obj.forEach(flatten); return; }
+                        if (obj.records && Array.isArray(obj.records)) {
+                            obj.records.forEach(rec => allRecords.push(rec));
+                            return;
+                        }
+                        for (const key in obj) {
+                            if (key !== '_meta') flatten(obj[key]);
+                        }
+                    }
+                    flatten(rawData);
+                    
+                    alert(`✅ Nạp thành công!\n- Tổng cộng: ${allRecords.length} bản ghi dữ liệu.\n- Bạn có thể chuyển sang tab "Bàn Cờ Can Chi" hoặc click vào quân cờ Xã Hội để xem dữ liệu liên quan.`);
+                    renderBoardCanChi();
+                } catch (err) {
+                    alert('Lỗi file JSON: ' + err.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // ==========================================
+        // 3. RENDER BÀN CỜ XÃ HỘI (MẶC ĐỊNH)
+        // ==========================================
+        function renderBoardXaHoi() {
+            const boardEl = document.getElementById('goBoardXaHoi');
+            boardEl.innerHTML = '';
+            const hoshiCoords = ["D4", "D10", "D16", "K4", "K10", "K16", "Q4", "Q10", "Q16"];
+
+            for (let r = 1; r <= 19; r++) {
+                for (let c = 1; c <= 19; c++) {
+                    const colLetter = COLUMN_LABELS[c - 1];
+                    const rowNum = 19 - r + 1;
+                    const coordStr = `${colLetter}${rowNum}`;
+
+                    const dataPt = boardDataXaHoi.find(p => p.gridX === c && p.gridY === r);
+                    const cell = document.createElement('div');
+                    cell.className = `relative flex items-center justify-center group border-[0.5px] border-wood-900/40`;
+                    
+                    const isHoshi = hoshiCoords.includes(coordStr);
+                    let hoshiHtml = isHoshi ? `<div class="absolute w-2 h-2 rounded-full bg-wood-900 z-0"></div>` : '';
+
+                    let stoneHtml = '';
+                    if (dataPt) {
+                        if (dataPt.isSpecial) {
+                            stoneHtml = `<div class="w-6 h-6 rounded-full bg-gradient-to-tr from-slate-900 via-amber-500 to-white shadow-lg border-2 border-amber-300 z-10 flex items-center justify-center animate-pulse"><i data-lucide="star" class="w-3 h-3 text-slate-950"></i></div>`;
+                        } else if (dataPt.id % 2 === 0) {
+                            stoneHtml = `<div class="w-5 h-5 rounded-full white-stone z-10 transition-transform group-hover:scale-125 border border-slate-300/80"></div>`;
+                        } else {
+                            stoneHtml = `<div class="w-5 h-5 rounded-full black-stone z-10 transition-transform group-hover:scale-125 border border-slate-700/80"></div>`;
+                        }
+                        cell.onclick = () => selectPointXaHoi(dataPt);
+                    }
+
+                    cell.innerHTML = `${hoshiHtml}${stoneHtml}<div class="absolute inset-0 bg-amber-400/20 opacity-0 group-hover:opacity-100 transition-opacity z-20 rounded-sm"></div>`;
+                    boardEl.appendChild(cell);
+                }
+            }
+            lucide.createIcons();
+        }
+
+        function selectPointXaHoi(pt) {
+            const canChiOfPoint = HOA_GIAP[(pt.gridY * 19 + pt.gridX) % 60]; // Lấy Can Chi tương ứng vị trí
+            const cardEl = document.getElementById('detailCardXaHoi');
+
+            // Quét dữ liệu JSON liên quan đến Can Chi này (nếu có nạp)
+            let jsonMatches = [];
+            if(allRecords.length > 0) {
+                jsonMatches = allRecords.filter(r => JSON.stringify(r).toLowerCase().includes(canChiOfPoint.toLowerCase()));
+            }
+
+            let jsonHtml = '';
+            if(jsonMatches.length > 0) {
+                jsonHtml = `<div class="mt-4 border-t border-slate-700 pt-3">
+                    <h4 class="text-sm font-bold text-amber-400 mb-2 flex items-center gap-1"><i data-lucide="database" class="w-4 h-4"></i> Dữ liệu Can Chi (${canChiOfPoint})</h4>
+                    <div class="space-y-2 max-h-[200px] overflow-y-auto custom-scroll pr-2">`;
+                jsonMatches.slice(0, 5).forEach(m => {
+                    jsonHtml += `<div class="text-[11px] bg-slate-950 p-2 rounded border border-slate-800 text-slate-300">
+                        <span class="text-amber-500 font-bold block mb-1">${m._nguon_file || 'Nguồn dữ liệu'}</span>
+                        ${m.dien_giai || JSON.stringify(m).slice(0, 100)}...
+                    </div>`;
+                });
+                jsonHtml += `</div></div>`;
+            }
+
+            cardEl.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <span class="px-2.5 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-lg text-xs font-bold">${pt.coord} (${canChiOfPoint})</span>
+                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${pt.category}</span>
+                    </div>
+                    <div>
+                        <div class="text-xs text-amber-400 font-semibold tracking-wider uppercase mb-1">Ẩn dụ: ${pt.macroCategory}</div>
+                        <h3 class="text-lg font-bold text-white leading-tight">${pt.familyConcept}</h3>
+                    </div>
+                    <div class="grid grid-cols-1 gap-3 pt-2">
+                        <div class="p-3.5 rounded-xl bg-slate-950 border-l-4 border-emerald-500 space-y-1.5">
+                            <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5"><div class="w-3 h-3 rounded-full white-stone"></div> CHÍNH DIỆN</div>
+                            <div class="text-xs font-semibold text-slate-200">${pt.macroPositive}</div>
+                            <p class="text-[11px] text-slate-400">${pt.posDesc}</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-950 border-l-4 border-rose-500 space-y-1.5">
+                            <div class="text-xs font-bold text-rose-400 flex items-center gap-1.5"><div class="w-3 h-3 rounded-full black-stone"></div> PHẢN DIỆN</div>
+                            <div class="text-xs font-semibold text-slate-200">${pt.negConcept}</div>
+                            <p class="text-[11px] text-slate-400">${pt.negDesc}</p>
+                        </div>
+                    </div>
+                    ${jsonHtml}
+                </div>`;
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 4. RENDER BÀN CỜ CAN CHI (TAB 2)
+        // ==========================================
+        function renderBoardCanChi() {
+            const boardEl = document.getElementById('goBoardCanChi');
+            boardEl.innerHTML = '';
+
+            for (let r = 0; r < 19; r++) {
+                for (let c = 0; c < 19; c++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'relative flex items-center justify-center cursor-pointer hover:bg-black/20 group border-[0.5px] border-wood-900/20';
+                    
+                    const idx = (r * 19 + c) % 60;
+                    const canChi = HOA_GIAP[idx];
+                    
+                    const lbl = document.createElement('div');
+                    lbl.className = 'text-[6px] sm:text-[8px] text-wood-900 font-bold opacity-30 group-hover:opacity-100 transition-opacity pointer-events-none text-center leading-none';
+                    lbl.textContent = canChi;
+                    
+                    cell.appendChild(lbl);
+                    cell.onclick = () => selectPointCanChi(canChi);
+                    boardEl.appendChild(cell);
+                }
+            }
+        }
+
+        function selectPointCanChi(canChi) {
+            const panel = document.getElementById('detailCardCanChi');
+            panel.innerHTML = `<div class="text-center py-20 text-amber-400"><i data-lucide="loader-2" class="w-8 h-8 animate-spin mx-auto mb-2"></i> Đang quét...</div>`;
+            lucide.createIcons();
+
+            setTimeout(() => {
+                const results = allRecords.filter(rec => JSON.stringify(rec).toLowerCase().includes(canChi.toLowerCase()));
+                
+                if(results.length === 0) {
+                    panel.innerHTML = `<div class="text-center py-20 text-slate-500 italic">
+                        <i data-lucide="search-x" class="w-12 h-12 mx-auto mb-3 opacity-50"></i>
+                        Không có dữ liệu cho <b>${canChi}</b>.<br>Hãy chắc chắn bạn đã nạp file JSON.
+                    </div>`;
+                    lucide.createIcons();
+                    return;
+                }
+
+                let html = `<div class="bg-gradient-to-r from-amber-950/60 to-slate-900 border border-amber-600/40 rounded-xl p-4 mb-4 text-center">
+                    <h3 class="text-2xl font-cinzel font-bold text-amber-300">${canChi}</h3>
+                    <p class="text-slate-400 text-xs mt-1">Tìm thấy <b class="text-emerald-400">${results.length}</b> mục dữ liệu.</p>
+                </div><div class="space-y-3">`;
+
+                results.forEach((rec, i) => {
+                    html += `<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 shadow-sm">
+                        <div class="flex justify-between items-center border-b border-slate-800 pb-2 mb-2">
+                            <span class="text-xs font-bold text-amber-500">Mục #${i+1}</span>
+                            <span class="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded">${rec._nguon_file || 'JSON'}</span>
+                        </div>
+                        <div class="grid grid-cols-1 gap-1.5">`;
+                    
+                    for (const [k, v] of Object.entries(rec)) {
+                        if (k.startsWith('_') || v === null || v === "" || k === 'dong') continue;
+                        let displayVal = typeof v === 'object' ? JSON.stringify(v) : v;
+                        html += `<div class="text-[11px] flex gap-1">
+                            <span class="text-slate-500 min-w-[70px] capitalize">${k.replace(/_/g, ' ')}:</span>
+                            <span class="text-slate-200 font-medium">${displayVal}</span>
+                        </div>`;
+                    }
+                    html += `</div></div>`;
+                });
+                html += `</div>`;
+                panel.innerHTML = html;
+            }, 100);
+        }
+
+        // ==========================================
+        // 5. CHUYỂN ĐỔI VIEW
+        // ==========================================
+        function switchView(view) {
+            const vBoard = document.getElementById('viewBoard');
+            const vCanChi = document.getElementById('viewCanChi');
+            const btnBoard = document.getElementById('btnViewBoard');
+            const btnCanChi = document.getElementById('btnViewCanChi');
+
+            if (view === 'board') {
+                vBoard.classList.remove('hidden');
+                vCanChi.classList.add('hidden');
+                btnBoard.className = 'flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-slate-950 shadow';
+                btnCanChi.className = 'flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all';
+            } else {
+                vBoard.classList.add('hidden');
+                vCanChi.classList.remove('hidden');
+                btnCanChi.className = 'flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-slate-950 shadow';
+                btnBoard.className = 'flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all';
+                renderBoardCanChi();
+            }
+        }
+
+        // KHỞI TẠO
+        window.onload = function() {
+            generateXaHoiData();
+            renderBoardXaHoi();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
