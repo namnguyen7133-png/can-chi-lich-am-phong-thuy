@@ -3,99 +3,209 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Danh sách trang HTML</title>
+  <title>02_CAN_CHI_LICH_AM_PHONG_THUY — Mục lục HTML</title>
+  <style>
+    :root {
+      --bg: #f4f7f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .header {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #fff;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.18);
+      margin-bottom: 18px;
+    }
+    .header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .header p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .search-box {
+      flex: 1 1 280px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+    .warn {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .item:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .item-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #0f172a;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .item-file {
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+    .item-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
+    }
+  </style>
 </head>
 <body>
-  <h1>Danh sách tệp HTML</h1>
-  <ul>
-    <li><a href="tim-chu-ra-so-23.html">001-tim-chu-ra-so-23</a></li>
-    <li><a href="tim-chu-voi-360-o.html">005-tim-chu-voi-360-o</a></li>
-    <li><a href="tinh-can-chi-theo-lich-am.html">011-tinh-can-chi-theo-lich-am</a></li>
-    <li><a href="xem-than-so-hoc.html">013-xem-than-so-hoc</a></li>
-    <li><a href="tim-muc-ong-bao-hiem.html">014-tim-muc-ong-bao-hiem</a></li>
-    <li><a href="than-so-hoc.html">015-than-so-hoc</a></li>
-    <li><a href="tim-gio-chu-theo-chu-nhap-vao.html">016-tim-gio-chu-theo-chu-nhap-vao</a></li>
-    <li><a href="thuc-on-bat-quai.html">018-thuc-on-bat-quai</a></li>
-    <li><a href="chon-mau-xe-may-ien.html">019-chon-mau-xe-may-ien</a></li>
-    <li><a href="lam-nguoi-gemini.html">020-lam-nguoi-gemini</a></li>
-    <li><a href="chon-mau-xe-grok.html">021-chon-mau-xe-grok</a></li>
-    <li><a href="gio-ngay-choi.html">024-gio-ngay-choi</a></li>
-    <li><a href="cung-hoang-ao-va-nghe.html">026-cung-hoang-ao-va-nghe</a></li>
-    <li><a href="ghep-danh-sach-va-can-chi.html">035-ghep-danh-sach-va-can-chi</a></li>
-    <li><a href="lam-thu-linh.html">044-lam-thu-linh</a></li>
-    <li><a href="xem-ngay-lam-viec.html">048-xem-ngay-lam-viec</a></li>
-    <li><a href="chon-mau-xe-gem.html">059-chon-mau-xe-gem</a></li>
-    <li><a href="ghep-danh-sach-tim-can-chi.html">061-ghep-danh-sach-tim-can-chi</a></li>
-    <li><a href="tim-chu-nga-ra-so.html">063-tim-chu-nga-ra-so</a></li>
-    <li><a href="tim-san-pham-theo-chu-deep.html">086-tim-san-pham-theo-chu-deep</a></li>
-    <li><a href="tim-so-thu-tu-can-chi.html">088-tim-so-thu-tu-can-chi</a></li>
-    <li><a href="tinh-nam-thang-ngay-gio-can-chi-dl.html">092-tinh-nam-thang-ngay-gio-can-chi-dl</a></li>
-    <li><a href="tim-chu-trung-uc-ra-so.html">115-tim-chu-trung-uc-ra-so</a></li>
-    <li><a href="tinh-can-chi-lui.html">117-tinh-can-chi-lui</a></li>
-    <li><a href="tim-chu-mo-ra-so.html">140-tim-chu-mo-ra-so</a></li>
-    <li><a href="dothicuocdoi.html">142-dothicuocdoi</a></li>
-    <li><a href="chon-mau-xe-deep.html">145-chon-mau-xe-deep</a></li>
-    <li><a href="tim-chu-nhat-chau-au-ra-so.html">150-tim-chu-nhat-chau-au-ra-so</a></li>
-    <li><a href="tim-chu-han-phap-ra-so.html">157-tim-chu-han-phap-ra-so</a></li>
-    <li><a href="viec-12-cung-hoang-ao.html">183-viec-12-cung-hoang-ao</a></li>
-    <li><a href="tim-chu-so-24.html">616-tim-chu-so-24</a></li>
-    <li><a href="xem-gio-kinh-doanh.html">699-xem-gio-kinh-doanh</a></li>
-    <li><a href="tinh-ngay-dl-al.html">708-tinh-ngay-dl-al</a></li>
-    <li><a href="xem-ngay-am-lich.html">711-xem-ngay-am-lich</a></li>
-    <li><a href="tinh-can-chi-theodl.html">713-tinh-can-chi-theodl</a></li>
-    <li><a href="do-thi-cuoc-doi-quy.html">719-do-thi-cuoc-doi-quy</a></li>
-    <li><a href="dothicuocdoithangtuanngay.html">720-dothicuocdoithangtuanngay</a></li>
-    <li><a href="tìm_can_chi.html">737 tìm can chi </a></li>
-    <li><a href="chon-mau-xe-deep.html">chon-mau-xe-deep</a></li>
-    <li><a href="chon-mau-xe-gem.html">chon-mau-xe-gem</a></li>
-    <li><a href="chon-mau-xe-grok.html">chon-mau-xe-grok</a></li>
-    <li><a href="chon-mau-xe-may-ien.html">chon-mau-xe-may-ien</a></li>
-    <li><a href="covaybatquai.html">covaybatquai</a></li>
-    <li><a href="cung-hoang-ao-va-nghe.html">cung-hoang-ao-va-nghe</a></li>
-    <li><a href="do-thi-cuoc-doi-quy.html">do-thi-cuoc-doi-quy</a></li>
-    <li><a href="dothicuocdoi.html">dothicuocdoi</a></li>
-    <li><a href="DOTHICUOCDOI31.html">DOTHICUOCDOI31</a></li>
-    <li><a href="DOTHICUOCDOIAMLICH.html">DOTHICUOCDOIAMLICH</a></li>
-    <li><a href="dothicuocdoithangtuanngay.html">dothicuocdoithangtuanngay</a></li>
-    <li><a href="ghep_chu.html">ghep chu</a></li>
-    <li><a href="ghep-danh-sach-tim-can-chi.html">ghep-danh-sach-tim-can-chi</a></li>
-    <li><a href="ghep-danh-sach-va-can-chi.html">ghep-danh-sach-va-can-chi</a></li>
-    <li><a href="ghep_chu.html">ghep_chu</a></li>
-    <li><a href="gio-ngay-choi.html">gio-ngay-choi</a></li>
-    <li><a href="lam-nguoi-gemini.html">lam-nguoi-gemini</a></li>
-    <li><a href="lam-thu-linh.html">lam-thu-linh</a></li>
-    <li><a href="o-thi-theo-thang.html">o-thi-theo-thang</a></li>
-    <li><a href="than-so-hoc.html">than-so-hoc</a></li>
-    <li><a href="thuc-on-bat-quai.html">thuc-on-bat-quai</a></li>
-    <li><a href="tim-chu-han-phap-ra-so.html">tim-chu-han-phap-ra-so</a></li>
-    <li><a href="tim-chu-mo-ra-so.html">tim-chu-mo-ra-so</a></li>
-    <li><a href="tim-chu-nga-ra-so.html">tim-chu-nga-ra-so</a></li>
-    <li><a href="tim-chu-nhat-chau-au-ra-so.html">tim-chu-nhat-chau-au-ra-so</a></li>
-    <li><a href="tim-chu-ra-so-23.html">tim-chu-ra-so-23</a></li>
-    <li><a href="tim-chu-so-24.html">tim-chu-so-24</a></li>
-    <li><a href="tim-chu-trung-uc-ra-so.html">tim-chu-trung-uc-ra-so</a></li>
-    <li><a href="tim-chu-voi-360-o.html">tim-chu-voi-360-o</a></li>
-    <li><a href="tim-gio-chu-theo-chu-nhap-vao.html">tim-gio-chu-theo-chu-nhap-vao</a></li>
-    <li><a href="tim-muc-ong-bao-hiem.html">tim-muc-ong-bao-hiem</a></li>
-    <li><a href="tim-san-pham-theo-chu-deep.html">tim-san-pham-theo-chu-deep</a></li>
-    <li><a href="tim-so-thu-tu-can-chi.html">tim-so-thu-tu-can-chi</a></li>
-    <li><a href="tim_can_chi.html">tim_can_chi</a></li>
-    <li><a href="tim_so_can_chi.html">tim_so_can_chi</a></li>
-    <li><a href="TINH_SO_THEO_TEN_-_can_chi.html">TINH SO THEO TEN - can chi</a></li>
-    <li><a href="tinh-can-chi-lui.html">tinh-can-chi-lui</a></li>
-    <li><a href="tinh-can-chi-theo-lich-am.html">tinh-can-chi-theo-lich-am</a></li>
-    <li><a href="tinh-can-chi-theodl.html">tinh-can-chi-theodl</a></li>
-    <li><a href="tinh-nam-thang-ngay-gio-can-chi-dl.html">tinh-nam-thang-ngay-gio-can-chi-dl</a></li>
-    <li><a href="tinh-ngay-dl-al.html">tinh-ngay-dl-al</a></li>
-    <li><a href="TINH_SO_THEO_TEN_-_can_chi.html">TINH_SO_THEO_TEN_-_can_chi</a></li>
-    <li><a href="Tìm_số_can_chi.html">Tìm số can chi </a></li>
-    <li><a href="viec-12-cung-hoang-ao.html">viec-12-cung-hoang-ao</a></li>
-    <li><a href="XEM_SO_DU_NGAY_THANG.html">XEM SO DU NGAY THANG</a></li>
-    <li><a href="xem-gio-kinh-doanh.html">xem-gio-kinh-doanh</a></li>
-    <li><a href="xem-ngay-am-lich.html">xem-ngay-am-lich</a></li>
-    <li><a href="xem-ngay-lam-viec.html">xem-ngay-lam-viec</a></li>
-    <li><a href="xem-than-so-hoc.html">xem-than-so-hoc</a></li>
-    <li><a href="xem_so_du_ngay_thang.html">xem_so_du_ngay_thang</a></li>
-  </ul>
+  <div class="container">
+    <div class="header">
+      <h1>02_CAN_CHI_LICH_AM_PHONG_THUY</h1>
+      <p>Kho lưu trữ: namnguyen7133-png/can-chi-lich-am-phong-thuy • Tổng số tệp HTML: 48</p>
+    </div>
+    
+    <div class="toolbar">
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Gõ từ khóa để lọc nhanh tệp HTML..." autocomplete="off" />
+      </div>
+      <div id="countBadge" class="badge">Hiển thị 48 / 48 tệp</div>
+    </div>
+    <div id="listGrid" class="grid"></div>
+    <div id="emptyState" class="empty" style="display:none;">Không tìm thấy tệp HTML phù hợp với từ khóa.</div>
+  </div>
+
+  <script>
+    const ITEMS = [{"name": "DOTHICUOCDOI31.html", "title": "DOTHICUOCDOI31", "rel_path": "DOTHICUOCDOI31.html", "size_text": "43.5 KB"}, {"name": "DOTHICUOCDOIAMLICH.html", "title": "DOTHICUOCDOIAMLICH", "rel_path": "DOTHICUOCDOIAMLICH.html", "size_text": "50.7 KB"}, {"name": "TINH_SO_THEO_TEN_-_can_chi.html", "title": "TINH SO THEO TEN   can chi", "rel_path": "TINH_SO_THEO_TEN_-_can_chi.html", "size_text": "13.2 KB"}, {"name": "Tìm_số_can_chi.html", "title": "Tìm số can chi", "rel_path": "Tìm_số_can_chi.html", "size_text": "23.6 KB"}, {"name": "XEM_SO_DU_NGAY_THANG.html", "title": "XEM SO DU NGAY THANG", "rel_path": "XEM_SO_DU_NGAY_THANG.html", "size_text": "24.5 KB"}, {"name": "chon-mau-xe-deep.html", "title": "chon mau xe deep", "rel_path": "chon-mau-xe-deep.html", "size_text": "46.2 KB"}, {"name": "chon-mau-xe-gem.html", "title": "chon mau xe gem", "rel_path": "chon-mau-xe-gem.html", "size_text": "19.2 KB"}, {"name": "chon-mau-xe-grok.html", "title": "chon mau xe grok", "rel_path": "chon-mau-xe-grok.html", "size_text": "8.9 KB"}, {"name": "chon-mau-xe-may-ien.html", "title": "chon mau xe may ien", "rel_path": "chon-mau-xe-may-ien.html", "size_text": "7.5 KB"}, {"name": "covaybatquai.html", "title": "covaybatquai", "rel_path": "covaybatquai.html", "size_text": "27.5 KB"}, {"name": "cung-hoang-ao-va-nghe.html", "title": "cung hoang ao va nghe", "rel_path": "cung-hoang-ao-va-nghe.html", "size_text": "11.0 KB"}, {"name": "do-thi-cuoc-doi-quy.html", "title": "do thi cuoc doi quy", "rel_path": "do-thi-cuoc-doi-quy.html", "size_text": "47.2 KB"}, {"name": "dothicuocdoi.html", "title": "dothicuocdoi", "rel_path": "dothicuocdoi.html", "size_text": "45.4 KB"}, {"name": "dothicuocdoithangtuanngay.html", "title": "dothicuocdoithangtuanngay", "rel_path": "dothicuocdoithangtuanngay.html", "size_text": "48.2 KB"}, {"name": "ghep-danh-sach-tim-can-chi.html", "title": "ghep danh sach tim can chi", "rel_path": "ghep-danh-sach-tim-can-chi.html", "size_text": "19.6 KB"}, {"name": "ghep-danh-sach-va-can-chi.html", "title": "ghep danh sach va can chi", "rel_path": "ghep-danh-sach-va-can-chi.html", "size_text": "13.8 KB"}, {"name": "ghep_chu.html", "title": "ghep chu", "rel_path": "ghep_chu.html", "size_text": "11.8 KB"}, {"name": "gio-ngay-choi.html", "title": "gio ngay choi", "rel_path": "gio-ngay-choi.html", "size_text": "10.6 KB"}, {"name": "lam-nguoi-gemini.html", "title": "lam nguoi gemini", "rel_path": "lam-nguoi-gemini.html", "size_text": "8.1 KB"}, {"name": "lam-thu-linh.html", "title": "lam thu linh", "rel_path": "lam-thu-linh.html", "size_text": "13.7 KB"}, {"name": "o-thi-theo-thang.html", "title": "o thi theo thang", "rel_path": "o-thi-theo-thang.html", "size_text": "47.8 KB"}, {"name": "than-so-hoc.html", "title": "than so hoc", "rel_path": "than-so-hoc.html", "size_text": "6.7 KB"}, {"name": "thuc-on-bat-quai.html", "title": "thuc on bat quai", "rel_path": "thuc-on-bat-quai.html", "size_text": "7.6 KB"}, {"name": "tim-chu-han-phap-ra-so.html", "title": "tim chu han phap ra so", "rel_path": "tim-chu-han-phap-ra-so.html", "size_text": "38.0 KB"}, {"name": "tim-chu-mo-ra-so.html", "title": "tim chu mo ra so", "rel_path": "tim-chu-mo-ra-so.html", "size_text": "44.6 KB"}, {"name": "tim-chu-nga-ra-so.html", "title": "tim chu nga ra so", "rel_path": "tim-chu-nga-ra-so.html", "size_text": "20.0 KB"}, {"name": "tim-chu-nhat-chau-au-ra-so.html", "title": "tim chu nhat chau au ra so", "rel_path": "tim-chu-nhat-chau-au-ra-so.html", "size_text": "51.5 KB"}, {"name": "tim-chu-ra-so-23.html", "title": "tim chu ra so 23", "rel_path": "tim-chu-ra-so-23.html", "size_text": "3.5 KB"}, {"name": "tim-chu-so-24.html", "title": "tim chu so 24", "rel_path": "tim-chu-so-24.html", "size_text": "32.5 KB"}, {"name": "tim-chu-trung-uc-ra-so.html", "title": "tim chu trung uc ra so", "rel_path": "tim-chu-trung-uc-ra-so.html", "size_text": "31.2 KB"}, {"name": "tim-chu-voi-360-o.html", "title": "tim chu voi 360 o", "rel_path": "tim-chu-voi-360-o.html", "size_text": "4.4 KB"}, {"name": "tim-gio-chu-theo-chu-nhap-vao.html", "title": "tim gio chu theo chu nhap vao", "rel_path": "tim-gio-chu-theo-chu-nhap-vao.html", "size_text": "6.9 KB"}, {"name": "tim-muc-ong-bao-hiem.html", "title": "tim muc ong bao hiem", "rel_path": "tim-muc-ong-bao-hiem.html", "size_text": "6.5 KB"}, {"name": "tim-san-pham-theo-chu-deep.html", "title": "tim san pham theo chu deep", "rel_path": "tim-san-pham-theo-chu-deep.html", "size_text": "22.1 KB"}, {"name": "tim-so-thu-tu-can-chi.html", "title": "tim so thu tu can chi", "rel_path": "tim-so-thu-tu-can-chi.html", "size_text": "22.7 KB"}, {"name": "tim_can_chi.html", "title": "tim can chi", "rel_path": "tim_can_chi.html", "size_text": "34.5 KB"}, {"name": "tim_so_can_chi.html", "title": "tim so can chi", "rel_path": "tim_so_can_chi.html", "size_text": "22.7 KB"}, {"name": "tinh-can-chi-lui.html", "title": "tinh can chi lui", "rel_path": "tinh-can-chi-lui.html", "size_text": "37.3 KB"}, {"name": "tinh-can-chi-theo-lich-am.html", "title": "tinh can chi theo lich am", "rel_path": "tinh-can-chi-theo-lich-am.html", "size_text": "6.1 KB"}, {"name": "tinh-can-chi-theodl.html", "title": "tinh can chi theodl", "rel_path": "tinh-can-chi-theodl.html", "size_text": "5.3 KB"}, {"name": "tinh-nam-thang-ngay-gio-can-chi-dl.html", "title": "tinh nam thang ngay gio can chi dl", "rel_path": "tinh-nam-thang-ngay-gio-can-chi-dl.html", "size_text": "23.3 KB"}, {"name": "tinh-ngay-dl-al.html", "title": "tinh ngay dl al", "rel_path": "tinh-ngay-dl-al.html", "size_text": "22.0 KB"}, {"name": "tìm_can_chi.html", "title": "tìm can chi", "rel_path": "tìm_can_chi.html", "size_text": "35.5 KB"}, {"name": "viec-12-cung-hoang-ao.html", "title": "viec 12 cung hoang ao", "rel_path": "viec-12-cung-hoang-ao.html", "size_text": "29.3 KB"}, {"name": "xem-gio-kinh-doanh.html", "title": "xem gio kinh doanh", "rel_path": "xem-gio-kinh-doanh.html", "size_text": "80.0 KB"}, {"name": "xem-ngay-am-lich.html", "title": "xem ngay am lich", "rel_path": "xem-ngay-am-lich.html", "size_text": "22.2 KB"}, {"name": "xem-ngay-lam-viec.html", "title": "xem ngay lam viec", "rel_path": "xem-ngay-lam-viec.html", "size_text": "15.4 KB"}, {"name": "xem-than-so-hoc.html", "title": "xem than so hoc", "rel_path": "xem-than-so-hoc.html", "size_text": "6.5 KB"}];
+    const grid = document.getElementById("listGrid");
+    const input = document.getElementById("searchInput");
+    const badge = document.getElementById("countBadge");
+    const empty = document.getElementById("emptyState");
+
+    function render(filterText = "") {
+      const q = filterText.trim().toLowerCase();
+      const filtered = q
+        ? ITEMS.filter(x =>
+            x.title.toLowerCase().includes(q) ||
+            x.name.toLowerCase().includes(q) ||
+            x.rel_path.toLowerCase().includes(q)
+          )
+        : ITEMS;
+
+      badge.textContent = `Hiển thị ${filtered.length} / ${ITEMS.length} tệp`;
+      if (!filtered.length) {
+        grid.innerHTML = "";
+        empty.style.display = "block";
+        return;
+      }
+      empty.style.display = "none";
+      grid.innerHTML = filtered.map(x => `
+        <a class="item" href="${encodeURI(x.rel_path)}">
+          <div>
+            <div class="item-title">${escapeHtml(x.title)}</div>
+            <div class="item-file">${escapeHtml(x.rel_path)}</div>
+          </div>
+          <div class="item-meta">
+            <span>${escapeHtml(x.size_text)}</span>
+            <span>Mở tệp →</span>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    input.addEventListener("input", e => render(e.target.value));
+    render("");
+  </script>
 </body>
 </html>
